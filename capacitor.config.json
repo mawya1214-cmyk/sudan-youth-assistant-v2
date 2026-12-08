@@ -1,0 +1,8 @@
+{
+  "appId": "com.sudanyouth.assistant",
+  "appName": "مساعد الشباب السوداني",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false
+  }
+}

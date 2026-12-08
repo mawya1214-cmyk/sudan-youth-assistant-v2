@@ -1,0 +1,6 @@
+{
+  "name": "مساعد الشباب السوداني",
+  "description": "منصة ذكية لمساعدة الشباب السوداني في استكشاف الفرص الموثقة، تطوير أفكار المشروعات، وتعلّم الذكاء الاصطناعي بالعربية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
