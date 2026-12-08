@@ -9,11 +9,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          Z=$(find . -name project.zip | head -1)
+          Z=$(find . -maxdepth 1 -name 'project*.zip' | head -1)
+          echo "Using: $Z"
           unzip -o "$Z" -x ".github/*"
           rm -f "$Z"
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add -A
-          git commit -m "Unpack project"
+          git commit -m "Update project"
           git push
