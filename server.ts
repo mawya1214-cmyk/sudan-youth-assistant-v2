@@ -216,11 +216,13 @@ async function startServer() {
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
         const response = await ai.models.generateContent({
-          model: "gemini-4-hydrogen",
+          model: process.env.GEMINI_MODEL?.trim() || "gemini-4-hydrogen",
           contents,
           config: {
             systemInstruction: buildSystemInstruction(section),
-            tools: [{ googleSearch: {} }],
+            ...(process.env.GEMINI_SEARCH === "on"
+              ? { tools: [{ googleSearch: {} }] }
+              : {}),
             thinkingConfig: {
               thinkingLevel: ThinkingLevel.MEDIUM,
             },
@@ -259,6 +261,7 @@ async function startServer() {
         return;
       } catch (err) {
         lastError = err;
+        console.error("Gemini error:", err instanceof Error ? err.message : err);
         const status = getErrorStatus(err);
         const isTransient = status === 500 || status === 503 || status === undefined;
         if (attempt < 2 && isTransient) {
